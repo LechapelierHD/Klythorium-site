@@ -15,25 +15,33 @@ const i18n = {
     "home.title": "Synthorium Multiworld",
     "home.compatBadge": "Compatible with Archipelago Multiworld",
     "home.heroTitle": "Connect your favorite games into one multiworld",
+    "home.heroTitleLine1": "Connect your favorite games",
+    "home.heroTitleLine2": "into one multiworld",
     "home.heroSubtitle": "A chest here. A key elsewhere. A friendly Archipelago community that listens, fixes, and untangles softlocks together.",
     "home.exploreWorlds": "Explore APWorlds",
+    "home.statCompat": "100% Archipelago compatible",
+    "home.statWorlds": "4 exclusive APWorlds",
+    "home.statSupport": "Zero guaranteed softlock • Active support",
     "home.catalogTitle": "World Catalog",
     "home.catalogCount": "4 worlds available",
     "home.searchPlaceholder": "Search a world…",
     "home.cardDownload": "Download →",
+    "home.cardDownloadShort": "Download",
+    "home.cardLearn": "Learn more",
+    "home.cardFollow": "Follow the project",
     "home.cardRepo": "View repo →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
     "home.re9.badge": "WIP / ALPHA",
     "home.re9.desc": "Dedicated Archipelago client & launcher with comprehensive multiworld integration.",
     "home.re8.title": "Resident Evil 8 (Village)",
-    "home.re8.badge": "Beta",
+    "home.re8.badge": "BETA",
     "home.re8.desc": "Exploration randomizer with items, keys, and progression dispersed across worlds.",
     "home.bs1.title": "BioShock Remastered",
-    "home.bs1.badge": "Playable",
+    "home.bs1.badge": "PLAYABLE",
     "home.bs1.desc": "Venture into Rapture with Plasmids, upgrades, and keys scattered across connected worlds.",
     "home.bs2.title": "BioShock 2 Remastered",
-    "home.bs2.badge": "In development",
+    "home.bs2.badge": "IN DEVELOPMENT",
     "home.bs2.desc": "Multiworld integration for BioShock 2 Remastered with custom item routing.",
 
     "home.quickTitle": "Quick start",
@@ -173,25 +181,33 @@ const i18n = {
     "home.title": "Synthorium Multiworld",
     "home.compatBadge": "Compatible Archipelago Multiworld",
     "home.heroTitle": "Connectez vos jeux préférés dans un seul multimonde",
+    "home.heroTitleLine1": "Connectez vos jeux préférés",
+    "home.heroTitleLine2": "dans un seul multimonde",
     "home.heroSubtitle": "Un coffre ici. Une clé ailleurs. Une communauté Archipelago qui écoute, corrige et démêle vos softlocks ensemble.",
     "home.exploreWorlds": "Explorer les APWorlds",
+    "home.statCompat": "100% Archipelago compatible",
+    "home.statWorlds": "4 APWorlds exclusifs",
+    "home.statSupport": "Zéro softlock garanti • Support actif",
     "home.catalogTitle": "Catalogue des Mondes",
     "home.catalogCount": "4 mondes disponibles",
     "home.searchPlaceholder": "Rechercher un monde…",
     "home.cardDownload": "Télécharger →",
+    "home.cardDownloadShort": "Télécharger",
+    "home.cardLearn": "En savoir plus",
+    "home.cardFollow": "Suivre le projet",
     "home.cardRepo": "Voir le dépôt →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
     "home.re9.badge": "WIP / ALPHA",
     "home.re9.desc": "Client Archipelago dédié et launcher avec intégration multiworld complète.",
     "home.re8.title": "Resident Evil 8 (Village)",
-    "home.re8.badge": "Bêta",
+    "home.re8.badge": "BÊTA",
     "home.re8.desc": "Randomizer d'exploration avec objets, clés et progression dispersés entre les mondes.",
     "home.bs1.title": "BioShock Remastered",
-    "home.bs1.badge": "Jouable",
+    "home.bs1.badge": "JOUABLE",
     "home.bs1.desc": "Plonge dans Rapture avec les Plasmides, améliorations et clés répartis entre les mondes connectés.",
     "home.bs2.title": "BioShock 2 Remastered",
-    "home.bs2.badge": "En développement",
+    "home.bs2.badge": "EN DÉVELOPPEMENT",
     "home.bs2.desc": "Intégration multiworld pour BioShock 2 Remastered avec routage d'objets personnalisé.",
 
     "home.quickTitle": "Démarrage rapide",
@@ -523,8 +539,96 @@ function setupBackdrop() {
   }
 }
 
+function setupCursor() {
+  const fine = window.matchMedia("(pointer: fine)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!fine.matches) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "mw-cursor";
+  wrap.setAttribute("aria-hidden", "true");
+  wrap.innerHTML = '<span class="mw-cursor-glow"></span><span class="mw-cursor-ring"></span>';
+  document.body.appendChild(wrap);
+
+  const glow = wrap.querySelector(".mw-cursor-glow");
+  const ring = wrap.querySelector(".mw-cursor-ring");
+  let tx = window.innerWidth / 2;
+  let ty = window.innerHeight / 2;
+  let gx = tx;
+  let gy = ty;
+  let rx = tx;
+  let ry = ty;
+  let live = false;
+  let lastSpawn = 0;
+
+  const as_text = (n) => n.toFixed(1) + "px";
+
+  const place = (el, x, y) => {
+    el.style.transform = "translate3d(" + as_text(x) + ", " + as_text(y) + ", 0) translate(-50%, -50%)";
+  };
+
+  const spawn = (x, y) => {
+    if (reduce.matches) return;
+    const dot = document.createElement("span");
+    dot.className = "mw-cursor-spark";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    wrap.appendChild(dot);
+    window.setTimeout(() => dot.remove(), 700);
+  };
+
+  const tick = () => {
+    const ease = reduce.matches ? 1 : 0.18;
+    const lag = reduce.matches ? 1 : 0.12;
+    gx += (tx - gx) * ease;
+    gy += (ty - gy) * ease;
+    rx += (tx - rx) * lag;
+    ry += (ty - ry) * lag;
+    place(glow, gx, gy);
+    place(ring, rx, ry);
+    requestAnimationFrame(tick);
+  };
+
+  window.addEventListener("pointermove", (ev) => {
+    tx = ev.clientX;
+    ty = ev.clientY;
+    if (!live) {
+      live = true;
+      wrap.classList.add("is-on");
+      gx = tx;
+      gy = ty;
+      rx = tx;
+      ry = ty;
+    }
+    const now = performance.now();
+    if (now - lastSpawn > 48) {
+      lastSpawn = now;
+      spawn(tx, ty);
+    }
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    live = false;
+    wrap.classList.remove("is-on");
+  });
+
+  const cards = document.querySelectorAll(".game-card, .world-tile, .quick-card, .support-card, .community-card");
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (ev) => {
+      const box = card.getBoundingClientRect();
+      const x = ((ev.clientX - box.left) / box.width) * 100;
+      const y = ((ev.clientY - box.top) / box.height) * 100;
+      card.style.setProperty("--mx", x.toFixed(1) + "%");
+      card.style.setProperty("--my", y.toFixed(1) + "%");
+    }, { passive: true });
+  });
+
+  tick();
+}
+
 setupLang();
 setupSearch();
 setupCopy();
 setupWorldsCatalog();
 setupBackdrop();
+setupCursor();
