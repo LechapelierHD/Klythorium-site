@@ -1490,6 +1490,14 @@ img { max-width: 100%; height: auto; display: block; }
   max-width: 70ch;
 }
 
+.footer-copy {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #c7d4ce;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

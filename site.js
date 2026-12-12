@@ -11,6 +11,7 @@ const i18n = {
     "nav.joinDiscord": "Join Discord",
     "lang.aria": "Switch language to French",
     "footer.disclaimer": "Synthorium Multiworld — Open-source community project (MIT License). Not affiliated with the official Archipelago team.",
+    "footer.copy": "© 2026 LechapelierHD",
 
     "home.title": "Synthorium Multiworld",
     "home.compatBadge": "Compatible with Archipelago Multiworld",
@@ -177,6 +178,7 @@ const i18n = {
     "nav.joinDiscord": "Rejoindre le Discord",
     "lang.aria": "Passer en anglais",
     "footer.disclaimer": "Synthorium Multiworld — Projet communautaire open-source (Licence MIT). Non affilié à l'équipe officielle Archipelago.",
+    "footer.copy": "© 2026 LechapelierHD",
 
     "home.title": "Synthorium Multiworld",
     "home.compatBadge": "Compatible Archipelago Multiworld",
