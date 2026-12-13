@@ -33,7 +33,7 @@ const i18n = {
     "home.cardRepo": "View repo →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
-    "home.re9.badge": "WIP / ALPHA",
+    "home.re9.badge": "PLAYABLE",
     "home.re9.desc": "Dedicated Archipelago client & launcher with comprehensive multiworld integration.",
     "home.re8.title": "Resident Evil 8 (Village)",
     "home.re8.badge": "BETA",
@@ -202,7 +202,7 @@ const i18n = {
     "home.cardRepo": "Voir le dépôt →",
 
     "home.re9.title": "Resident Evil 9 (Requiem)",
-    "home.re9.badge": "WIP / ALPHA",
+    "home.re9.badge": "JOUABLE",
     "home.re9.desc": "Client Archipelago dédié et launcher avec intégration multiworld complète.",
     "home.re8.title": "Resident Evil 8 (Village)",
     "home.re8.badge": "BÊTA",
