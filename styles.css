@@ -648,6 +648,25 @@ img { max-width: 100%; height: auto; display: block; }
   transform: scale(1.08);
 }
 
+.game-card-media--logo {
+  background: transparent;
+}
+
+.game-card-media--logo img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  padding: 0.55rem;
+}
+
+.game-card-media--logo::after {
+  background: none;
+}
+
+.game-card:hover .game-card-media--logo img {
+  transform: scale(1.04);
+}
+
 .game-card-body {
   display: flex;
   flex-direction: column;
@@ -1128,6 +1147,25 @@ img { max-width: 100%; height: auto; display: block; }
   transform: scale(1.08);
 }
 
+.world-tile-media--logo {
+  background: transparent;
+}
+
+.world-tile-media--logo img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  padding: 0.7rem;
+}
+
+.world-tile-media--logo::after {
+  background: none;
+}
+
+.world-tile:hover .world-tile-media--logo img {
+  transform: scale(1.04);
+}
+
 .world-tile-body {
   display: flex;
   flex-direction: column;
@@ -1321,6 +1359,13 @@ img { max-width: 100%; height: auto; display: block; }
   object-fit: cover;
   border: 1px solid var(--border);
   background: #0a0d14;
+}
+
+.world-detail-art--logo {
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .world-detail-copy p {
