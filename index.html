@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=skyrimlogo">
+  <link rel="stylesheet" href="styles.css?v=worldplanets">
 </head>
 <body class="home-page" data-i18n-title="home.title">
   <header class="site-nav">
@@ -89,19 +89,9 @@
       <div class="hero-orbit" aria-hidden="true">
         <svg viewBox="0 0 520 520" class="hero-orbit-svg">
           <defs>
-            <radialGradient id="planetMain" cx="38%" cy="32%" r="70%">
-              <stop offset="0%" stop-color="#b8ffd8"/>
-              <stop offset="45%" stop-color="#34d399"/>
-              <stop offset="100%" stop-color="#0f766e"/>
-            </radialGradient>
-            <radialGradient id="planetSoft" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#d1fae5"/>
-              <stop offset="100%" stop-color="#059669"/>
-            </radialGradient>
-            <radialGradient id="planetBlue" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#bae6fd"/>
-              <stop offset="100%" stop-color="#0284c7"/>
-            </radialGradient>
+            <clipPath id="clipMain"><circle cx="260" cy="260" r="62"/></clipPath>
+            <clipPath id="clipSoft"><circle cx="318" cy="188" r="28"/></clipPath>
+            <clipPath id="clipBlue"><circle cx="198" cy="312" r="22"/></clipPath>
           </defs>
           <circle cx="260" cy="260" r="210" fill="none" stroke="rgba(52,211,153,0.18)" stroke-width="1.5"/>
           <circle cx="260" cy="260" r="168" fill="none" stroke="rgba(125,211,252,0.16)" stroke-dasharray="3 8"/>
@@ -116,11 +106,14 @@
             <circle cx="116" cy="358" r="4.5" fill="#67e8f9"/>
             <circle cx="116" cy="162" r="4.5" fill="#34d399"/>
           </g>
-          <circle cx="260" cy="260" r="62" fill="url(#planetMain)"/>
-          <circle cx="318" cy="188" r="28" fill="url(#planetSoft)"/>
-          <circle cx="198" cy="312" r="22" fill="url(#planetBlue)"/>
-          <path d="M214 248c18-22 54-28 86-10" fill="none" stroke="rgba(187,247,208,0.55)" stroke-width="3"/>
-          <path d="M228 276c22 16 58 14 86-8" fill="none" stroke="rgba(15,118,110,0.45)" stroke-width="4"/>
+          <image class="hero-planet" data-slot="0" href="assets/worlds/planets/bioshock.png?v=worlds1" x="198" y="198" width="124" height="124" clip-path="url(#clipMain)"/>
+          <image class="hero-planet is-next" data-slot="0" href="assets/worlds/planets/requiem.png?v=worlds1" x="198" y="198" width="124" height="124" clip-path="url(#clipMain)"/>
+          <image class="hero-planet" data-slot="1" href="assets/worlds/planets/skyrim.png?v=worlds1" x="290" y="160" width="56" height="56" clip-path="url(#clipSoft)"/>
+          <image class="hero-planet is-next" data-slot="1" href="assets/worlds/planets/village.png?v=worlds1" x="290" y="160" width="56" height="56" clip-path="url(#clipSoft)"/>
+          <image class="hero-planet" data-slot="2" href="assets/worlds/planets/requiem.png?v=worlds1" x="176" y="290" width="44" height="44" clip-path="url(#clipBlue)"/>
+          <image class="hero-planet is-next" data-slot="2" href="assets/worlds/planets/bioshock.png?v=worlds1" x="176" y="290" width="44" height="44" clip-path="url(#clipBlue)"/>
+          <path d="M214 248c18-22 54-28 86-10" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="3"/>
+          <path d="M228 276c22 16 58 14 86-8" fill="none" stroke="rgba(8,20,28,0.28)" stroke-width="4"/>
         </svg>
       </div>
     </section>
@@ -264,6 +257,6 @@
     </div>
   </footer>
 
-  <script src="site.js?v=bs1logo"></script>
+  <script src="site.js?v=worldplanets"></script>
 </body>
 </html>

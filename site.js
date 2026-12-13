@@ -632,9 +632,37 @@ function setupCursor() {
   tick();
 }
 
+function setupHeroPlanets() {
+  const planets = Array.from(document.querySelectorAll(".hero-planet"));
+  if (!planets.length) return;
+  const worlds = [
+    "assets/worlds/planets/bioshock.png?v=worlds1",
+    "assets/worlds/planets/skyrim.png?v=worlds1",
+    "assets/worlds/planets/requiem.png?v=worlds1",
+    "assets/worlds/planets/village.png?v=worlds1"
+  ];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  let step = 0;
+  window.setInterval(() => {
+    step = (step + 1) % worlds.length;
+    for (let slot = 0; slot < 3; slot++) {
+      const pair = planets.filter((img) => img.getAttribute("data-slot") === String(slot));
+      const front = pair.find((img) => !img.classList.contains("is-next"));
+      const back = pair.find((img) => img.classList.contains("is-next"));
+      if (!front || !back) continue;
+      const next = worlds[(step + slot) % worlds.length];
+      back.setAttribute("href", next);
+      back.classList.remove("is-next");
+      front.classList.add("is-next");
+    }
+  }, 6500);
+}
+
 setupLang();
 setupSearch();
 setupCopy();
 setupWorldsCatalog();
 setupBackdrop();
+setupHeroPlanets();
 setupCursor();

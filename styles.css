@@ -1809,6 +1809,14 @@ img { max-width: 100%; height: auto; display: block; }
   animation: orbit-spin 28s linear infinite;
 }
 
+.hero-planet {
+  transition: opacity 0.7s ease;
+}
+
+.hero-planet.is-next {
+  opacity: 0;
+}
+
 @keyframes orbit-spin {
   to { transform: rotate(360deg); }
 }
