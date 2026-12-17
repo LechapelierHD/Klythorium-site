@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=worldplanets">
+  <link rel="stylesheet" href="styles.css?v=dualbadges">
 </head>
 <body class="home-page" data-i18n-title="home.title">
   <header class="site-nav">
@@ -123,8 +123,11 @@
       <div class="catalog-grid" data-world-grid>
         <a class="game-card" href="worlds-requiem.html" data-world-name="resident evil 9 requiem re9">
           <div class="game-card-media game-card-media--logo">
-            <img src="assets/worlds/re9.png?v=re9alpha" width="640" height="640" alt="Resident Evil Requiem">
-            <span class="badge badge-playable" data-i18n="home.re9.badge">JOUABLE</span>
+            <img src="assets/worlds/re9.png?v=re9fix" width="640" height="640" alt="Resident Evil Requiem">
+            <div class="game-card-badges">
+              <span class="badge badge-playable" data-i18n="tag.playable">JOUABLE</span>
+              <span class="badge badge-beta" data-i18n="tag.beta">BÊTA</span>
+            </div>
           </div>
           <div class="game-card-body">
             <h3 data-i18n="home.re9.title">Resident Evil 9 (Requiem)</h3>
@@ -137,8 +140,11 @@
 
         <a class="game-card" href="worlds-village.html" data-world-name="resident evil 8 village re8">
           <div class="game-card-media game-card-media--logo">
-            <img src="assets/worlds/re8.png?v=re8alpha" width="640" height="640" alt="Resident Evil Village">
-            <span class="badge badge-beta" data-i18n="home.re8.badge">BÊTA</span>
+            <img src="assets/worlds/re8.png?v=re8fix" width="640" height="640" alt="Resident Evil Village">
+            <div class="game-card-badges">
+              <span class="badge badge-playable" data-i18n="tag.playable">JOUABLE</span>
+              <span class="badge badge-beta" data-i18n="tag.beta">BÊTA</span>
+            </div>
           </div>
           <div class="game-card-body">
             <h3 data-i18n="home.re8.title">Resident Evil 8 (Village)</h3>
@@ -257,6 +263,6 @@
     </div>
   </footer>
 
-  <script src="site.js?v=re9playable"></script>
+  <script src="site.js?v=dualbadges"></script>
 </body>
 </html>

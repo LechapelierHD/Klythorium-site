@@ -1838,11 +1838,19 @@ img { max-width: 100%; height: auto; display: block; }
   aspect-ratio: 16 / 8.2;
 }
 
-.home-page .game-card .badge {
+.home-page .game-card-badges {
   position: absolute;
   top: 0.65rem;
   left: 0.65rem;
   z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: calc(100% - 1.3rem);
+}
+
+.home-page .game-card .badge {
+  position: static;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.64rem;
@@ -1853,6 +1861,12 @@ img { max-width: 100%; height: auto; display: block; }
 .home-page .game-card-body {
   padding: 0.85rem 0.9rem 0.95rem;
   background: #0b1216;
+}
+
+.home-page .badge-playable {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.4);
 }
 
 .home-page .badge-wip {
